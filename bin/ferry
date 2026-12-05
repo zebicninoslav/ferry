@@ -13,4 +13,5 @@ for dir in "$HOME/.local/lib/x86_64-linux-gnu" "$HOME/.local/lib" /usr/lib/x86_6
 done
 
 export PYTHONPATH="$FERRY_HOME${PYTHONPATH:+:$PYTHONPATH}"
-exec /usr/bin/python3 -m ferry "$@"
+# -P: never pick up a "ferry" folder from the current directory instead of the installed one.
+exec /usr/bin/python3 -P -m ferry "$@"
