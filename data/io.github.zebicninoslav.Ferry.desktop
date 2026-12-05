@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Ferry
+GenericName=File Converter
+Comment=Convert, edit and move files by dropping them on a wheel
+Keywords=convert;converter;compress;resize;pdf;image;video;audio;mp3;mp4;heic;webp;merge;ocr;
+Exec=ferry %F
+Icon=io.github.zebicninoslav.Ferry
+Terminal=false
+Categories=Utility;GTK;Graphics;AudioVideo;Office;
+StartupNotify=true
+DBusActivatable=false
+MimeType=image/jpeg;image/png;image/webp;image/heic;image/heif;image/tiff;image/avif;image/bmp;image/gif;image/svg+xml;image/x-icon;image/vnd.microsoft.icon;image/jxl;image/x-adobe-dng;image/x-canon-cr2;image/x-canon-cr3;image/x-nikon-nef;image/x-sony-arw;image/x-fuji-raf;image/x-olympus-orf;image/x-panasonic-rw2;image/x-pentax-pef;video/mp4;video/quicktime;video/x-matroska;video/webm;video/x-msvideo;video/x-ms-wmv;video/x-m4v;video/x-flv;video/mpeg;video/mp2t;video/3gpp;video/ogg;audio/mpeg;audio/mp4;audio/aac;audio/x-wav;audio/wav;audio/flac;audio/ogg;audio/x-vorbis+ogg;audio/x-opus+ogg;audio/x-aiff;audio/x-ms-wma;audio/amr;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/msword;application/vnd.oasis.opendocument.text;application/rtf;text/plain;text/markdown;text/html;application/epub+zip;application/x-iwork-pages-sffpages;application/pdf;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint;application/vnd.oasis.opendocument.presentation;application/x-iwork-keynote-sffkey;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel;application/vnd.oasis.opendocument.spreadsheet;text/csv;text/tab-separated-values;application/x-iwork-numbers-sffnumbers;application/x-subrip;text/vtt;application/zip;application/x-tar;application/gzip;application/x-compressed-tar;application/x-bzip2;application/x-bzip-compressed-tar;application/x-xz;application/x-xz-compressed-tar;application/x-7z-compressed;application/vnd.rar;application/x-rar;inode/directory;
+Actions=new-window;background;
+
+[Desktop Action new-window]
+Name=Open Ferry
+Exec=ferry
+
+[Desktop Action background]
+Name=Start the edge dock only
+Exec=ferry --background

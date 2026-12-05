@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c9dd9"/>
+      <stop offset="1" stop-color="#1450a8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none">
+    <line x1="64.0" y1="52.0" x2="64.0" y2="19.0"/><circle cx="64.0" cy="17.0" r="5" fill="#fff" stroke="none"/><line x1="72.5" y1="55.5" x2="95.8" y2="32.2"/><circle cx="97.2" cy="30.8" r="5" fill="#fff" stroke="none"/><line x1="76.0" y1="64.0" x2="109.0" y2="64.0"/><circle cx="111.0" cy="64.0" r="5" fill="#fff" stroke="none"/><line x1="72.5" y1="72.5" x2="95.8" y2="95.8"/><circle cx="97.2" cy="97.2" r="5" fill="#fff" stroke="none"/><line x1="64.0" y1="76.0" x2="64.0" y2="109.0"/><circle cx="64.0" cy="111.0" r="5" fill="#fff" stroke="none"/><line x1="55.5" y1="72.5" x2="32.2" y2="95.8"/><circle cx="30.8" cy="97.2" r="5" fill="#fff" stroke="none"/><line x1="52.0" y1="64.0" x2="19.0" y2="64.0"/><circle cx="17.0" cy="64.0" r="5" fill="#fff" stroke="none"/><line x1="55.5" y1="55.5" x2="32.2" y2="32.2"/><circle cx="30.8" cy="30.8" r="5" fill="#fff" stroke="none"/>
+    <circle cx="64" cy="64" r="32"/>
+  </g>
+  <circle cx="64" cy="64" r="12" fill="#fff"/>
+  <circle cx="64" cy="64" r="4.5" fill="#1a6fc4"/>
+</svg>

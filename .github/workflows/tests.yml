@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    # Same base as Pop!_OS 24.04.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the programs Ferry uses
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg imagemagick librsvg2-bin pandoc poppler-utils qpdf file zip \
+            libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-draw \
+            tesseract-ocr libarchive-tools \
+            python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 xvfb x11-apps
+      - name: Sample files
+        run: bash tests/make_samples.sh /tmp/ferry-samples
+      - name: Core
+        run: /usr/bin/python3 tests/test_core.py
+      - name: Every conversion
+        run: /usr/bin/python3 tests/test_convert.py /tmp/ferry-samples
+      - name: Every tool
+        run: /usr/bin/python3 tests/test_tools.py /tmp/ferry-samples
+      - name: The app (virtual display)
+        run: xvfb-run -a -s "-screen 0 1280x900x24" /usr/bin/python3 tests/test_ui.py /tmp/ferry-samples
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: tests/screenshots/

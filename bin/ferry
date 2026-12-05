@@ -1,0 +1,16 @@
+#!/bin/sh
+# Starts Ferry. Loads gtk4-layer-shell first when it is installed, which the edge dock needs.
+FERRY_HOME="${FERRY_HOME:-$(dirname "$(readlink -f "$0")")/..}"
+[ -d "$FERRY_HOME/ferry" ] || FERRY_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/ferry"
+
+for dir in "$HOME/.local/lib/x86_64-linux-gnu" "$HOME/.local/lib" /usr/lib/x86_64-linux-gnu /usr/lib64 /usr/lib /usr/local/lib/x86_64-linux-gnu /usr/local/lib; do
+	if [ -e "$dir/libgtk4-layer-shell.so.0" ]; then
+		export LD_PRELOAD="$dir/libgtk4-layer-shell.so.0${LD_PRELOAD:+:$LD_PRELOAD}"
+		[ -d "$dir/girepository-1.0" ] && export GI_TYPELIB_PATH="$dir/girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+		export LD_LIBRARY_PATH="$dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+		break
+	fi
+done
+
+export PYTHONPATH="$FERRY_HOME${PYTHONPATH:+:$PYTHONPATH}"
+exec /usr/bin/python3 -m ferry "$@"
