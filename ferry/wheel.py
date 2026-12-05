@@ -225,7 +225,10 @@ class Wheel(Gtk.DrawingArea):
         layout.set_font_description(font)
         layout.set_alignment(Pango.Alignment.CENTER)
         if max_width:
+            # Up to two lines, then "…": "Read text (OCR)" fits a slice better on two lines than cut short.
             layout.set_width(int(max_width * Pango.SCALE))
+            layout.set_wrap(Pango.WrapMode.WORD_CHAR)
+            layout.set_height(-2)
             layout.set_ellipsize(Pango.EllipsizeMode.END)
         layout.set_text(text, -1)
         w, h = layout.get_pixel_size()
