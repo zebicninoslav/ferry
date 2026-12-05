@@ -72,6 +72,18 @@ def scenario(app):
     ok(win.wheel.hub_title == 'photo.png', 'hub shows the file name')
     shot('2-convert')
 
+    # Draw the wheel straight into an image too: checks the drawing code on its own.
+    import cairo
+    surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 380, 380)
+    cr = cairo.Context(surface)
+    cr.set_source_rgb(1, 1, 1)
+    cr.paint()
+    win.wheel._draw(win.wheel, cr, 380, 380)
+    surface.write_to_png(str(SHOTS / 'wheel.png'))
+    data = surface.get_data()
+    dark = sum(1 for i in range(0, len(data), 4) if data[i] < 200)
+    ok(dark > 2000, f'wheel drawing has content ({dark} dark pixels)')
+
     # Click the JPG slice like a user would: through the wheel's own signal.
     index = labels.index('JPG')
     win.wheel.emit('chosen', 'item', index, [])
