@@ -23,10 +23,13 @@ jobs:
       - name: Core
         run: /usr/bin/python3 tests/test_core.py
       - name: Every conversion
+        if: always()
         run: /usr/bin/python3 tests/test_convert.py /tmp/ferry-samples
       - name: Every tool
+        if: always()
         run: /usr/bin/python3 tests/test_tools.py /tmp/ferry-samples
       - name: The app (virtual display)
+        if: always()
         run: xvfb-run -a -s "-screen 0 1280x900x24" /usr/bin/python3 tests/test_ui.py /tmp/ferry-samples
       - name: Screenshots in the log (small copies)
         if: always()

@@ -67,7 +67,7 @@ else:
 run(['doc.pdf', 'doc.pdf', 'photo.jpg'], 'merge', 'application/pdf')
 run(['clip.mp4', 'clip.webm'], 'merge', 'video/mp4')
 run(['tone.mp3', 'tone.wav'], 'merge', 'audio/mpeg')
-subprocess.run(['convert', '-size', '900x200', 'xc:white', '-fill', 'black', '-pointsize', '64', '-annotate', '+40+120', 'Drina river 2026', str(S / 'textimg.png')])
+subprocess.run(['convert', '-size', '900x200', 'xc:white', '-fill', 'black', '-font', 'DejaVu-Sans', '-pointsize', '64', '-annotate', '+40+120', 'Drina river 2026', str(S / 'textimg.png')])
 made = run(['textimg.png'], 'ocr', 'text/plain')
 text = Path(made[0]).read_text() if made else ''
 if 'Drina' in text:
