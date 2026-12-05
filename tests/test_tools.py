@@ -59,15 +59,28 @@ run(['photo.jpg'], 'strip', 'image/jpeg')
 run(['tone.mp3'], 'strip', 'audio/mpeg')
 made = run(['doc.pdf'], 'strip', 'application/pdf')
 info = subprocess.run(['pdfinfo', str(made[0])], capture_output=True, text=True).stdout if made else ''
-print(('ok  ' if 'Producer' not in info and 'Creator' not in info else 'FAIL') + ' PDF info removed')
+if 'Producer' not in info and 'Creator' not in info:
+    print('ok   PDF info removed')
+else:
+    print('FAIL PDF info removed')
+    fails += 1
 run(['doc.pdf', 'doc.pdf', 'photo.jpg'], 'merge', 'application/pdf')
 run(['clip.mp4', 'clip.webm'], 'merge', 'video/mp4')
 run(['tone.mp3', 'tone.wav'], 'merge', 'audio/mpeg')
 subprocess.run(['convert', '-size', '900x200', 'xc:white', '-fill', 'black', '-pointsize', '64', '-annotate', '+40+120', 'Drina river 2026', str(S / 'textimg.png')])
 made = run(['textimg.png'], 'ocr', 'text/plain')
-print(('ok  ' if made and 'Drina' in Path(made[0]).read_text() else 'FAIL') + ' OCR reads the words')
+text = Path(made[0]).read_text() if made else ''
+if 'Drina' in text:
+    print('ok   OCR reads the words')
+else:
+    print(f'FAIL OCR reads the words (got {text.strip()[:60]!r})')
+    fails += 1
 run(['doc.pdf'], 'ocr', 'text/plain')
 offered = [t.id for t in tools_for([str(S / 'photo.png'), str(S / 'tone.mp3')])]
-print(('ok  ' if 'merge' not in offered else 'FAIL') + ' merge not offered for image + audio')
+if 'merge' not in offered:
+    print('ok   merge not offered for image + audio')
+else:
+    print('FAIL merge offered for image + audio')
+    fails += 1
 print('\nALL PASSED' if not fails else f'\n{fails} FAILED')
 sys.exit(1 if fails else 0)

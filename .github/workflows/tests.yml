@@ -16,7 +16,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             ffmpeg imagemagick librsvg2-bin pandoc poppler-utils qpdf file zip \
             libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-draw \
-            tesseract-ocr libarchive-tools \
+            tesseract-ocr libarchive-tools fonts-dejavu-core \
             python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 xvfb x11-apps
       - name: Sample files
         run: bash tests/make_samples.sh /tmp/ferry-samples
@@ -28,6 +28,14 @@ jobs:
         run: /usr/bin/python3 tests/test_tools.py /tmp/ferry-samples
       - name: The app (virtual display)
         run: xvfb-run -a -s "-screen 0 1280x900x24" /usr/bin/python3 tests/test_ui.py /tmp/ferry-samples
+      - name: Screenshots in the log (small copies)
+        if: always()
+        run: |
+          for f in tests/screenshots/*.png; do
+            echo "=== $(basename "$f")"
+            convert "$f" -resize 900x -quality 70 jpg:- | base64 -w 0
+            echo
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
