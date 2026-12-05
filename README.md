@@ -4,6 +4,8 @@
 
 **Convert, edit and move files on Linux by dropping them on a wheel.** Drag a file to the edge of the screen (or into the Ferry window), and a wheel opens around it with everything you can turn it into. Drop it on the option you want and the result appears next to the original. You don't open an app or dialog, and nothing is uploaded: every conversion runs on your computer.
 
+![Ferry: the Convert, Tools and Actions rings](docs/screenshots.png)
+
 The wheel has three rings:
 
 - **The hub** shows the files you're working on.
@@ -62,6 +64,8 @@ The thin strip at the side of the screen uses [gtk4-layer-shell](https://github.
 
 - Ubuntu 24.10 and newer package gtk4-layer-shell, and `install.sh` installs it for you.
 - On Pop!_OS and Ubuntu 24.04, run `scripts/build-layer-shell.sh` once.
+
+<img src="docs/preferences.png" width="300" align="right" alt="Ferry preferences">
 
 Then turn the dock on in **Preferences → Edge dock**, and turn on **Start at login** if you want it always there.
 
